@@ -1,0 +1,3 @@
+# Optional planning file for future enhancements.
+# The current script does not read this file.
+# Add resource IDs only after implementing and testing exclusion handling.
