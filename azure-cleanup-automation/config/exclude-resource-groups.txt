@@ -1,0 +1,6 @@
+# Resource groups that must never be deleted.
+
+rg-production
+rg-shared-network
+rg-security
+rg-backup
