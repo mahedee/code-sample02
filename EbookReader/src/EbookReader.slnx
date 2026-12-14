@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="EbookReader/EbookReader.csproj" />
+  <Project Path="EbookReader.Tests/EbookReader.Tests.csproj" />
+</Solution>

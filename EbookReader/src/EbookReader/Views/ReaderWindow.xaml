@@ -1,0 +1,71 @@
+<Window x:Class="EbookReader.Views.ReaderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:EbookReader.ViewModels"
+        xmlns:PdfViewer="clr-namespace:Syncfusion.Windows.PdfViewer;assembly=Syncfusion.PdfViewer.WPF"
+        mc:Ignorable="d"
+        Title="{Binding Title}"
+        Height="820"
+        Width="900"
+        MinHeight="600"
+        MinWidth="700"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}"
+        Loaded="Window_Loaded"
+        Closing="Window_Closing">
+
+    <d:Window.DataContext>
+        <vm:ReaderViewModel />
+    </d:Window.DataContext>
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibility" />
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Toolbar -->
+        <ToolBar Grid.Row="0"
+                 Background="{StaticResource SurfaceBrush}"
+                 BorderBrush="{StaticResource BorderBrush}"
+                 BorderThickness="0,0,0,1"
+                 Padding="8,4">
+
+            <TextBlock VerticalAlignment="Center"
+                       Margin="0,0,12,0"
+                       Text="{Binding Title}"
+                       Style="{StaticResource SubHeadingTextStyle}" />
+
+            <TextBlock VerticalAlignment="Center"
+                       Margin="0,0,20,0"
+                       Text="{Binding Author}"
+                       Style="{StaticResource MutedTextStyle}" />
+
+            <Separator />
+
+            <Button Content="🔖  Bookmark"
+                    Margin="8,0,0,0"
+                    Click="BookmarkButton_Click"
+                    Style="{StaticResource AccentButtonStyle}" />
+
+            <!-- Loading indicator -->
+            <TextBlock VerticalAlignment="Center"
+                       Margin="12,0,0,0"
+                       Text="Loading…"
+                       Style="{StaticResource MutedTextStyle}"
+                       Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibility}}" />
+        </ToolBar>
+
+        <!-- PDF Viewer -->
+        <PdfViewer:PdfViewerControl Grid.Row="1"
+                                     x:Name="pdfViewer"
+                                     ItemSource="{Binding DocumentStream}"
+                                     DocumentLoaded="PdfViewer_DocumentLoaded" />
+    </Grid>
+</Window>

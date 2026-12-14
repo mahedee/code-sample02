@@ -1,0 +1,14 @@
+<Project>
+  <!--
+    Shared MSBuild properties applied to ALL projects in the solution.
+    Place project-specific overrides in the individual .csproj file.
+  -->
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <LangVersion>12</LangVersion>
+  </PropertyGroup>
+</Project>
