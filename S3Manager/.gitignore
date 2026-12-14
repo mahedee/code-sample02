@@ -1,0 +1,45 @@
+## Ignore patterns for Lab 01 WPF project
+
+# Build outputs
+bin/
+obj/
+*.user
+
+# Visual Studio
+.vs/
+*.suo
+*.vssscc
+
+# Rider
+.idea/
+*.sln.iml
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+# Central package management lock file (keep if used)
+!packages.lock.json
+
+# Test results & coverage
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+lcov.info
+
+# User secrets / local config
+appsettings.Development.json
+secrets.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Publish output
+publish/

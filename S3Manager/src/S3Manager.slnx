@@ -1,0 +1,4 @@
+﻿<Solution>
+  <Project Path="S3Manager.Tests/S3Manager.Tests.csproj" />
+  <Project Path="S3Manager/S3Manager.csproj" />
+</Solution>
