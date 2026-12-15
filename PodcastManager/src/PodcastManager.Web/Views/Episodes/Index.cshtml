@@ -1,0 +1,29 @@
+@model IReadOnlyList<PodcastManager.Web.Models.Episode>
+@{
+    ViewData["Title"] = "Episodes";
+}
+
+<h1>Episodes</h1>
+
+<form asp-action="Index" method="get" class="row g-2 mb-4">
+    <div class="col-md-3">
+        <select name="searchBy" class="form-select">
+            <option value="topic" selected="@(ViewBag.SearchBy as string == "topic")">Topic</option>
+            <option value="host" selected="@(ViewBag.SearchBy as string == "host")">Host</option>
+        </select>
+    </div>
+    <div class="col-md-6">
+        <input name="searchTerm" value="@ViewBag.SearchTerm" class="form-control" placeholder="Search episodes" />
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a asp-action="Popular" class="btn btn-outline-secondary">Popular</a>
+        <a asp-action="Recent" class="btn btn-outline-secondary">Recent</a>
+    </div>
+</form>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Create Episode</a>
+</p>
+
+<partial name="_EpisodeTable" model="Model" />

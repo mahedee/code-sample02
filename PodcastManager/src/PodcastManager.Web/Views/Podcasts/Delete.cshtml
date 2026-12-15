@@ -1,0 +1,14 @@
+@model PodcastManager.Web.Models.Podcast
+@{
+    ViewData["Title"] = "Delete Podcast";
+}
+
+<h1>Delete Podcast</h1>
+
+<p>Are you sure you want to delete <strong>@Model.Title</strong>?</p>
+
+<form asp-action="Delete" method="post">
+    <input name="id" type="hidden" value="@Model.PodcastID" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

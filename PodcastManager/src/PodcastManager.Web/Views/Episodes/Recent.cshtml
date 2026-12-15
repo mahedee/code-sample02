@@ -1,0 +1,8 @@
+@model IReadOnlyList<PodcastManager.Web.Models.Episode>
+@{
+    ViewData["Title"] = "Recent Episodes";
+}
+
+<h1>Recent Episodes</h1>
+
+<partial name="_EpisodeTable" model="Model" />

@@ -1,0 +1,25 @@
+@model PodcastManager.Web.Models.CommentEditViewModel
+@{
+    ViewData["Title"] = "Edit Comment";
+}
+
+<h1>Edit Comment</h1>
+
+<form asp-action="EditComment" method="post">
+    <input asp-for="EpisodeID" type="hidden" />
+    <input asp-for="CommentID" type="hidden" />
+    <input asp-for="PodcastID" type="hidden" />
+    <input asp-for="Timestamp" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Text" class="form-label"></label>
+        <textarea asp-for="Text" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Text" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Details" asp-route-id="@Model.EpisodeID" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

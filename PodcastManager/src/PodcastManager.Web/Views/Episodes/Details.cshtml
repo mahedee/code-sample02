@@ -1,0 +1,92 @@
+@using System.Security.Claims
+@model PodcastManager.Web.Models.Episode
+@{
+    ViewData["Title"] = "Episode Details";
+    var comments = ViewBag.Comments as IReadOnlyList<PodcastManager.Web.Models.CommentItem> ?? [];
+    var currentUserId = User.FindFirstValue(System.Security.Claims.ClaimTypes.NameIdentifier) ?? string.Empty;
+}
+
+<h1>@Model.Title</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Host</dt>
+    <dd class="col-sm-9">@Model.Host</dd>
+
+    <dt class="col-sm-3">Topic</dt>
+    <dd class="col-sm-9">@Model.Topic</dd>
+
+    <dt class="col-sm-3">Release Date</dt>
+    <dd class="col-sm-9">@Model.ReleaseDate.ToString("u")</dd>
+
+    <dt class="col-sm-3">Duration</dt>
+    <dd class="col-sm-9">@Model.DurationMinutes minutes</dd>
+
+    <dt class="col-sm-3">Play Count</dt>
+    <dd class="col-sm-9">@Model.PlayCount</dd>
+
+    <dt class="col-sm-3">Audio</dt>
+    <dd class="col-sm-9">@Model.AudioFileUrl</dd>
+
+    <dt class="col-sm-3">Video</dt>
+    <dd class="col-sm-9">@Model.VideoFileUrl</dd>
+</dl>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.EpisodeID" class="btn btn-primary">Edit</a>
+    <a asp-action="Delete" asp-route-id="@Model.EpisodeID" class="btn btn-danger">Delete</a>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</p>
+
+<hr />
+
+<h2>Comments</h2>
+
+@if (TempData["CommentStatusMessage"] is string commentStatusMessage)
+{
+    var statusType = TempData["CommentStatusType"] as string ?? "info";
+    <div class="alert alert-@statusType" role="alert">@commentStatusMessage</div>
+}
+
+@if (User.Identity?.IsAuthenticated == true && (User.IsInRole("Listener") || User.IsInRole("Viewer") || User.IsInRole("Podcaster") || User.IsInRole("Admin")))
+{
+    <form asp-action="AddComment" method="post" class="mb-4">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="episodeID" value="@ViewBag.NewCommentEpisodeId" />
+        <input type="hidden" name="podcastID" value="@ViewBag.NewCommentPodcastId" />
+        <div class="mb-3">
+            <label for="text" class="form-label">Add a comment</label>
+            <textarea name="text" id="text" class="form-control" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Post Comment</button>
+    </form>
+}
+else
+{
+    <p>
+        <a asp-area="Identity" asp-page="/Account/Login">Log in</a> to add comments.
+    </p>
+}
+
+@if (comments.Count == 0)
+{
+    <p>No comments yet.</p>
+}
+else
+{
+    <ul class="list-group">
+        @foreach (var comment in comments)
+        {
+            var commentAuthor = string.IsNullOrWhiteSpace(comment.UserDisplayName) ? comment.UserID : comment.UserDisplayName;
+            <li class="list-group-item">
+                <div><strong>@commentAuthor</strong> at @comment.Timestamp.ToString("u")</div>
+                <div>@comment.Text</div>
+                @if (string.Equals(comment.UserID, currentUserId, StringComparison.OrdinalIgnoreCase) && comment.Timestamp.AddHours(24) >= DateTime.UtcNow)
+                {
+                    <div class="mt-2">
+                        <a asp-action="EditComment" asp-route-episodeID="@comment.EpisodeID" asp-route-commentID="@comment.CommentID">Edit</a>
+                    </div>
+                }
+            </li>
+        }
+    </ul>
+}

@@ -1,0 +1,8 @@
+@model IReadOnlyList<PodcastManager.Web.Models.Episode>
+@{
+    ViewData["Title"] = "Popular Episodes";
+}
+
+<h1>Popular Episodes</h1>
+
+<partial name="_EpisodeTable" model="Model" />

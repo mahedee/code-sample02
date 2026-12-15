@@ -1,0 +1,36 @@
+@model IReadOnlyList<PodcastManager.Web.Models.Podcast>
+@{
+    ViewData["Title"] = "Podcasts";
+}
+
+<h1>Podcasts</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Create Podcast</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Created</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var podcast in Model)
+    {
+        <tr>
+            <td>@podcast.Title</td>
+            <td>@podcast.Description</td>
+            <td>@podcast.CreatedDate.ToString("u")</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@podcast.PodcastID">Details</a> |
+                <a asp-action="Edit" asp-route-id="@podcast.PodcastID">Edit</a> |
+                <a asp-action="Delete" asp-route-id="@podcast.PodcastID">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

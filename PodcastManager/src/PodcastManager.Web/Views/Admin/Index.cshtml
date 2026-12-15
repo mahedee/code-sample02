@@ -1,0 +1,103 @@
+@model PodcastManager.Web.Models.AdminPanelViewModel
+@{
+    ViewData["Title"] = "Admin Panel";
+    var supportedRoles = ViewBag.SupportedRoles as string[] ?? [];
+}
+
+<h1>Admin Panel</h1>
+
+@if (TempData["AdminStatusMessage"] is string adminStatusMessage)
+{
+    var statusType = TempData["AdminStatusType"] as string ?? "info";
+    <div class="alert alert-@statusType" role="alert">@adminStatusMessage</div>
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2>Pending Episode Approvals</h2>
+        @if (Model.PendingEpisodes.Count == 0)
+        {
+            <p class="text-muted">No pending episodes waiting for approval.</p>
+        }
+        else
+        {
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Episode</th>
+                        <th>Podcast ID</th>
+                        <th>Host</th>
+                        <th>Created By</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var episode in Model.PendingEpisodes)
+                {
+                    <tr>
+                        <td>
+                            <a asp-controller="Episodes" asp-action="Details" asp-route-id="@episode.EpisodeID">@episode.Title</a>
+                        </td>
+                        <td>@episode.PodcastID</td>
+                        <td>@episode.Host</td>
+                        <td>@episode.CreatedByUserID</td>
+                        <td>
+                            <form asp-action="ApproveEpisode" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="episodeId" value="@episode.EpisodeID" />
+                                <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <h2>Manage Users</h2>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Email</th>
+                    <th>Current Role</th>
+                    <th>Set Role</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var user in Model.Users)
+            {
+                <tr>
+                    <td>@user.Email</td>
+                    <td>@user.CurrentRole</td>
+                    <td>
+                        <form asp-action="UpdateUserRole" method="post" class="d-flex gap-2 align-items-center">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="userId" value="@user.UserId" />
+                            <select name="role" class="form-select form-select-sm" style="max-width: 180px;">
+                                @foreach (var role in supportedRoles)
+                                {
+                                    if (string.Equals(role, user.CurrentRole, StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <option value="@role" selected>@role</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@role">@role</option>
+                                    }
+                                }
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-primary">Update</button>
+                        </form>
+                    </td>
+                    <td></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

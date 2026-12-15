@@ -1,0 +1,31 @@
+@model IReadOnlyList<PodcastManager.Web.Models.Episode>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Host</th>
+            <th>Topic</th>
+            <th>Release Date</th>
+            <th>Play Count</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var episode in Model)
+    {
+        <tr>
+            <td>@episode.Title</td>
+            <td>@episode.Host</td>
+            <td>@episode.Topic</td>
+            <td>@episode.ReleaseDate.ToString("u")</td>
+            <td>@episode.PlayCount</td>
+            <td>
+                <a asp-controller="Episodes" asp-action="Details" asp-route-id="@episode.EpisodeID">Details</a> |
+                <a asp-controller="Episodes" asp-action="Edit" asp-route-id="@episode.EpisodeID">Edit</a> |
+                <a asp-controller="Episodes" asp-action="Delete" asp-route-id="@episode.EpisodeID">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

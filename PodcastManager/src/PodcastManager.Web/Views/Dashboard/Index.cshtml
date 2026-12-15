@@ -1,0 +1,88 @@
+@model PodcastManager.Web.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1>Dashboard</h1>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Podcasts</h5>
+                <p class="card-text display-6">@Model.PodcastCount</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Episodes</h5>
+                <p class="card-text display-6">@Model.EpisodeCount</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Subscriptions</h5>
+                <p class="card-text display-6">@Model.SubscriptionCount</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">DynamoDB Comments</h5>
+                <p class="card-text display-6">@Model.TotalCommentCount</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <h2>Top Episodes by Views</h2>
+        <partial name="~/Views/Episodes/_EpisodeTable.cshtml" model="Model.MostPopularEpisodes" />
+    </div>
+    <div class="col-md-6">
+        <h2>Most Recent Episodes</h2>
+        <partial name="~/Views/Episodes/_EpisodeTable.cshtml" model="Model.MostRecentEpisodes" />
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <h2>DynamoDB Episode Interaction Stats</h2>
+        @if (Model.EpisodeStatsFromDynamoDb.Count == 0)
+        {
+            <p class="text-muted">No DynamoDB interaction stats are available yet.</p>
+        }
+        else
+        {
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Episode</th>
+                        <th>Comment Count</th>
+                        <th>Unique Commenters</th>
+                        <th>Last Comment (UTC)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var stat in Model.EpisodeStatsFromDynamoDb)
+                {
+                    <tr>
+                        <td>
+                            <a asp-controller="Episodes" asp-action="Details" asp-route-id="@stat.EpisodeID">@stat.Title</a>
+                        </td>
+                        <td>@stat.CommentCount</td>
+                        <td>@stat.UniqueCommenterCount</td>
+                        <td>@(stat.LastCommentAtUtc?.ToString("u") ?? "-")</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

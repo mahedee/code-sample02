@@ -1,0 +1,77 @@
+@model PodcastManager.Web.Models.EpisodeFormViewModel
+@{
+    ViewData["Title"] = "Edit Episode";
+    var podcasts = ViewBag.Podcasts as IReadOnlyList<PodcastManager.Web.Models.Podcast> ?? [];
+}
+
+<h1>Edit Episode</h1>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input asp-for="EpisodeID" type="hidden" />
+    <input asp-for="ExistingAudioFileUrl" type="hidden" />
+    <input asp-for="ExistingVideoFileUrl" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="PodcastID" class="form-label"></label>
+        <select asp-for="PodcastID" class="form-select">
+            <option value="">Select a podcast</option>
+            @foreach (var podcast in podcasts)
+            {
+                if (podcast.PodcastID == Model.PodcastID)
+                {
+                    <option value="@podcast.PodcastID" selected>@podcast.Title (@podcast.PodcastID)</option>
+                }
+                else
+                {
+                    <option value="@podcast.PodcastID">@podcast.Title (@podcast.PodcastID)</option>
+                }
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Host" class="form-label"></label>
+        <input asp-for="Host" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Topic" class="form-label"></label>
+        <input asp-for="Topic" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="ReleaseDate" class="form-label"></label>
+        <input asp-for="ReleaseDate" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="DurationMinutes" class="form-label"></label>
+        <input asp-for="DurationMinutes" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="PlayCount" class="form-label"></label>
+        <input asp-for="PlayCount" class="form-control" />
+    </div>
+    <div class="form-check mb-2">
+        <input asp-for="ReplaceAudio" class="form-check-input" />
+        <label asp-for="ReplaceAudio" class="form-check-label">Replace Audio</label>
+    </div>
+    <div class="mb-3">
+        <label asp-for="AudioFile" class="form-label"></label>
+        <input asp-for="AudioFile" type="file" class="form-control" />
+    </div>
+    <div class="form-check mb-2">
+        <input asp-for="ReplaceVideo" class="form-check-input" />
+        <label asp-for="ReplaceVideo" class="form-check-label">Replace Video</label>
+    </div>
+    <div class="mb-3">
+        <label asp-for="VideoFile" class="form-label"></label>
+        <input asp-for="VideoFile" type="file" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

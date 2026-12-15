@@ -1,0 +1,50 @@
+@model PodcastManager.Web.Models.PodcastDetailsViewModel
+@{
+    ViewData["Title"] = "Podcast Details";
+}
+
+<h1>@Model.Podcast.Title</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Description</dt>
+    <dd class="col-sm-9">@Model.Podcast.Description</dd>
+
+    <dt class="col-sm-3">Created</dt>
+    <dd class="col-sm-9">@Model.Podcast.CreatedDate.ToString("u")</dd>
+
+    <dt class="col-sm-3">Subscribers</dt>
+    <dd class="col-sm-9">@Model.SubscriberCount</dd>
+</dl>
+
+@if (TempData["SubscriptionStatusMessage"] is string subscriptionStatusMessage)
+{
+    var statusType = TempData["SubscriptionStatusType"] as string ?? "info";
+    <div class="alert alert-@statusType" role="alert">@subscriptionStatusMessage</div>
+}
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Podcast.PodcastID" class="btn btn-primary">Edit</a>
+    <a asp-action="Delete" asp-route-id="@Model.Podcast.PodcastID" class="btn btn-danger">Delete</a>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</p>
+
+@if (User.Identity?.IsAuthenticated == true && (User.IsInRole("Listener") || User.IsInRole("Viewer") || User.IsInRole("Podcaster") || User.IsInRole("Admin")))
+{
+    <form asp-action="Subscribe" method="post" class="mb-3">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="podcastId" value="@Model.Podcast.PodcastID" />
+        @if (Model.IsSubscribed)
+        {
+            <button type="submit" class="btn btn-outline-secondary" disabled>Subscribed</button>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-success">Subscribe</button>
+        }
+    </form>
+}
+
+<hr />
+
+<h2>Episodes in this Podcast</h2>
+<partial name="~/Views/Episodes/_EpisodeTable.cshtml" model="Model.Episodes" />

@@ -1,0 +1,26 @@
+@model PodcastManager.Web.Models.PodcastFormViewModel
+@{
+    ViewData["Title"] = "Edit Podcast";
+}
+
+<h1>Edit Podcast</h1>
+
+<form asp-action="Edit" method="post">
+    <input asp-for="PodcastID" type="hidden" />
+    <input asp-for="CreatedDate" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

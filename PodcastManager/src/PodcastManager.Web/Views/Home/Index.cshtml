@@ -1,0 +1,13 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-4">Podcast Management Platform</h1>
+    <p class="lead">Manage podcasts, episodes, subscriptions, media, and comments in one cloud-native MVC app.</p>
+    <div class="d-flex justify-content-center gap-2 mt-4">
+        <a asp-controller="Podcasts" asp-action="Index" class="btn btn-primary btn-lg">View Podcasts</a>
+        <a asp-controller="Episodes" asp-action="Index" class="btn btn-outline-primary btn-lg">View Episodes</a>
+        <a asp-controller="Dashboard" asp-action="Index" class="btn btn-outline-secondary btn-lg">Dashboard</a>
+    </div>
+</div>
