@@ -1,0 +1,17 @@
+{
+  "source": [
+    "aws.s3"
+  ],
+  "detail-type": [
+    {
+      "prefix": "Object Created"
+    }
+  ],
+  "detail": {
+    "bucket": {
+      "name": [
+        "<SOURCE_BUCKET_NAME>"
+      ]
+    }
+  }
+}

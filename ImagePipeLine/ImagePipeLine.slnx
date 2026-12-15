@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ImagePipeLine.LabelDetector/ImagePipeLine.LabelDetector.csproj" />
+  <Project Path="ImagePipeLine.ThumbnailGenerator/ImagePipeLine.ThumbnailGenerator.csproj" />
+</Solution>

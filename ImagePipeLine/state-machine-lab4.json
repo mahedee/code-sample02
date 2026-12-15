@@ -1,0 +1,82 @@
+{
+  "Comment": "Lab 4 image processing workflow",
+  "StartAt": "PrepareInput",
+  "States": {
+    "PrepareInput": {
+      "Type": "Pass",
+      "Parameters": {
+        "bucketName.$": "$.detail.bucket.name",
+        "objectKey.$": "$.detail.object.key",
+        "thumbnailBucketName": "<THUMBNAIL_BUCKET_NAME>",
+        "confidenceThreshold": 80
+      },
+      "Next": "IsImage"
+    },
+    "IsImage": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Or": [
+            {
+              "Variable": "$.objectKey",
+              "StringMatches": "*.jpg"
+            },
+            {
+              "Variable": "$.objectKey",
+              "StringMatches": "*.jpeg"
+            },
+            {
+              "Variable": "$.objectKey",
+              "StringMatches": "*.png"
+            },
+            {
+              "Variable": "$.objectKey",
+              "StringMatches": "*.webp"
+            },
+            {
+              "Variable": "$.objectKey",
+              "StringMatches": "*.JPG"
+            },
+            {
+              "Variable": "$.objectKey",
+              "StringMatches": "*.JPEG"
+            },
+            {
+              "Variable": "$.objectKey",
+              "StringMatches": "*.PNG"
+            },
+            {
+              "Variable": "$.objectKey",
+              "StringMatches": "*.WEBP"
+            }
+          ],
+          "Next": "DetectLabels"
+        }
+      ],
+      "Default": "NotImage"
+    },
+    "DetectLabels": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "arn:aws:lambda:us-east-2:<ACCOUNT_ID>:function:Lab04-LabelDetector",
+        "Payload.$": "$"
+      },
+      "OutputPath": "$.Payload",
+      "Next": "GenerateThumbnail"
+    },
+    "GenerateThumbnail": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "arn:aws:lambda:us-east-2:<ACCOUNT_ID>:function:Lab04-ThumbnailGenerator",
+        "Payload.$": "$"
+      },
+      "OutputPath": "$.Payload",
+      "End": true
+    },
+    "NotImage": {
+      "Type": "Succeed"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "Id": "1",
+    "Arn": "arn:aws:states:us-east-2:<ACCOUNT_ID>:stateMachine:Lab4ImageWorkflow",
+    "RoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/Lab4EventBridgeStartStepFunctionsRole"
+  }
+]

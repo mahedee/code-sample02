@@ -1,0 +1,11 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "StartLab4StateMachineExecution",
+      "Effect": "Allow",
+      "Action": "states:StartExecution",
+      "Resource": "arn:aws:states:us-east-2:<ACCOUNT_ID>:stateMachine:Lab4ImageWorkflow"
+    }
+  ]
+}
