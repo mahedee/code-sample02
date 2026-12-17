@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InventoryManagement.Api", "src/InventoryManagement.Api/InventoryManagement.Api.csproj", "{B1C8D43A-19A1-4F34-9B31-0F7A2E2B8A11}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InventoryManagement.Tests", "tests/InventoryManagement.Tests/InventoryManagement.Tests.csproj", "{C2D9E54B-2AB2-4A45-AC42-1A8B3F3C9B22}"
+EndProject
+Global
+    GlobalSection(SolutionConfigurationPlatforms) = preSolution
+        Debug|Any CPU = Debug|Any CPU
+        Release|Any CPU = Release|Any CPU
+    EndGlobalSection
+    GlobalSection(ProjectConfigurationPlatforms) = postSolution
+        {B1C8D43A-19A1-4F34-9B31-0F7A2E2B8A11}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {B1C8D43A-19A1-4F34-9B31-0F7A2E2B8A11}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {B1C8D43A-19A1-4F34-9B31-0F7A2E2B8A11}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {B1C8D43A-19A1-4F34-9B31-0F7A2E2B8A11}.Release|Any CPU.Build.0 = Release|Any CPU
+        {C2D9E54B-2AB2-4A45-AC42-1A8B3F3C9B22}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {C2D9E54B-2AB2-4A45-AC42-1A8B3F3C9B22}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {C2D9E54B-2AB2-4A45-AC42-1A8B3F3C9B22}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {C2D9E54B-2AB2-4A45-AC42-1A8B3F3C9B22}.Release|Any CPU.Build.0 = Release|Any CPU
+    EndGlobalSection
+EndGlobal

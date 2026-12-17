@@ -1,0 +1,21 @@
+services:
+  inventory-api:
+    image: ${IMAGE_NAME:-inventory-api:local}
+    container_name: inventory-api
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Inventory: "Data Source=/data/inventory.db"
+    volumes:
+      - inventory-data:/data
+    healthcheck:
+      test: ["CMD", "bash", "-c", "</dev/tcp/127.0.0.1/8080"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  inventory-data:

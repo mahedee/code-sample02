@@ -1,0 +1,58 @@
+name: Deploy to Production
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Immutable image tag (normally the commit SHA from release.yml)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout deployment files
+        uses: actions/checkout@v7
+
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.PROD_SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Deploy selected image
+        env:
+          PROD_HOST: ${{ secrets.PROD_HOST }}
+          PROD_USER: ${{ secrets.PROD_USER }}
+          IMAGE_NAME: ghcr.io/${{ github.repository }}
+          IMAGE_TAG: ${{ inputs.image_tag }}
+          GHCR_USERNAME: ${{ github.actor }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ssh "$PROD_USER@$PROD_HOST"             "mkdir -p ~/inventory-management"
+          scp docker-compose.yml "$PROD_USER@$PROD_HOST:~/inventory-management/docker-compose.yml"
+          ssh "$PROD_USER@$PROD_HOST"             "cd ~/inventory-management &&              echo '$GHCR_TOKEN' | docker login ghcr.io -u '$GHCR_USERNAME' --password-stdin &&              IMAGE_NAME='$IMAGE_NAME:$IMAGE_TAG' docker compose pull &&              IMAGE_NAME='$IMAGE_NAME:$IMAGE_TAG' docker compose up -d"
+
+      - name: Verify production health
+        env:
+          PROD_URL: ${{ secrets.PROD_HEALTH_URL }}
+        run: |
+          for attempt in {1..12}; do
+            if curl --fail --silent "$PROD_URL/health"; then
+              echo "Production health check passed."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Production health check failed."
+          exit 1
